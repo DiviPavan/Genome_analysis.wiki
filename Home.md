@@ -44,4 +44,17 @@ All sequencing data are publicly available from the NCBI Sequence Read Archive (
 ![Screenshot](https://github.com/user-attachments/assets/e6b663cb-40d9-47f7-8b67-c81edf77288a)
 
 
+***
 
+
+Accurate metadata is the foundation of any reproducible bioinformatics project. Before beginning any analysis, a structured metadata table will be created and stored as a .tsv file in the data/metadata/ directory. The table will contain one row per sequencing run and include the following columns:
+
+•	SRA_identifier — SRA run accession (e.g. ERR...)
+•	sample_name — descriptive name linking to condition (e.g. BHI_rep1, serum_rep2)
+•	condition — BHI or serum
+•	replicate — biological replicate number (1, 2, or 3)
+•	data_type — RNA-seq, WGS_Illumina, WGS_PacBio, or WGS_Nanopore
+•	instrument — HiSeq2500, PacBio_RSII, or MinION
+•	read_length — e.g. 100 bp, variable
+•	library_layout — paired or single
+•	file_path — path to processed file on UPPMAX
