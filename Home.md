@@ -5,9 +5,8 @@
 1. [Introduction](#1-introduction)
 2. [Aim](#2-aim)
 3. [Dataset Overview](#3-dataset-overview)
-3.	Project Organization 
-         Keeping the metadata Getting familiar with your data Organising your working directory 4.	Working with computers Working on the local computers Working on UPPMAX Connecting to a working node Submitting batch jobs Using UPPMAX modules Transferring files between UPPMAX and the local computers Where should I run my analyses? Working with GitHub What should you include in your GitHub repository? Getting started with GitHub Creating a repository Local vs remote repository Building up your repository Updating your repository
-
+4. [Data Management and Project Organisation](#3Data-Management-and-Project-Organisation)
+       [Metadata](#metadata)
 ***
 
 ## **Introduction**
@@ -45,16 +44,27 @@ All sequencing data are publicly available from the NCBI Sequence Read Archive (
 
 
 ***
+## **4. Data Management and Project Organisation**
 
-
+### Metadata
 Accurate metadata is the foundation of any reproducible bioinformatics project. Before beginning any analysis, a structured metadata table will be created and stored as a .tsv file in the data/metadata/ directory. The table will contain one row per sequencing run and include the following columns:
 
-•	SRA_identifier — SRA run accession (e.g. ERR...)
-•	sample_name — descriptive name linking to condition (e.g. BHI_rep1, serum_rep2)
-•	condition — BHI or serum
-•	replicate — biological replicate number (1, 2, or 3)
-•	data_type — RNA-seq, WGS_Illumina, WGS_PacBio, or WGS_Nanopore
-•	instrument — HiSeq2500, PacBio_RSII, or MinION
-•	read_length — e.g. 100 bp, variable
-•	library_layout — paired or single
-•	file_path — path to processed file on UPPMAX
+•SRA_identifier — SRA run accession 
+
+•sample_name — descriptive name linking to condition (e.g. BHI_rep1, serum_rep2)
+
+•condition — BHI or serum
+
+•replicate — biological replicate number (1, 2, or 3)
+
+•data_type — RNA-seq, WGS_Illumina, WGS_PacBio, or WGS_Nanopore
+
+•instrument — HiSeq2500, PacBio_RSII, or MinION
+
+•read_length — e.g. 100 bp, variable
+
+•library_layout — paired or single
+
+•file_path — path to processed file on UPPMAX
+
+
