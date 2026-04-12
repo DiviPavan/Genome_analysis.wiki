@@ -41,7 +41,7 @@ The primary research questions guiding this project are:
 
 All sequencing data are publicly available from the NCBI Sequence Read Archive (SRA) under accession PRJEB19025. The dataset comprises:
 
-![Screenshot](https://github.com/user-attachments/assets/042fe5e6-257d-4361-9eef-73f57811a68b)
+![Screenshot](<img width="509" height="203" alt="Screenshot 2026-04-12 at 1 50 25 PM" src="https://github.com/user-attachments/assets/e6b663cb-40d9-47f7-8b67-c81edf77288a" />)
 
 
 
