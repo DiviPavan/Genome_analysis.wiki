@@ -140,15 +140,179 @@ The analysis plan below is divided into basic analyses and extended analyses. Ea
 Before any downstream analyses, the quality of all raw sequencing reads must be assessed. Poor-quality reads can introduce errors and artefacts into assemblies, alignments, and expression estimates. This step applies to all Illumina datasets (WGS and RNA-seq).
 
 Tool: FastQC
-FastQC generates modular quality reports for short-read FASTQ files. Reports will be inspected for per-base sequence quality, GC content distribution, sequence duplication levels, adapter contamination, and overrepresented sequences.
 
+FastQC generates modular quality reports for short-read FASTQ files. Each report will be inspected for per-base sequence quality scores (Phred scale), GC content distribution relative to theoretical expectations, per-sequence quality score distributions, sequence length distributions, sequence duplication levels, adapter contamination profiles, and overrepresented sequences. Particular attention will be paid to WARN and FAIL flags in the context of the library type.
+
+```
 module load bioinfo-tools FastQC
-fastqc -t 2 -o analyses/01_quality_control/fastqc_raw/ data/raw_data/*.fastq.gz
+fastqc -t 2 -o analyses/01_quality_control/fastqc_raw/ \
+  data/raw_data/*.fastq.gz
 
-MultiQC will be run after FastQC to aggregate all reports into a single interactive summary:
-
+# Aggregate all FastQC reports with MultiQC
 module load MultiQC
+multiqc analyses/01_quality_control/fastqc_raw/ \
+  -o analyses/01_quality_control/fastqc_raw/multiqc/
+```
 
-multiqc analyses/01_quality_control/fastqc_raw/ -o analyses/01_quality_control/fastqc_raw/multiqc/
+### 5.2 Reads preprocessing
 
+Adapter sequences and low-quality bases must be removed before assembly and mapping to prevent these artefacts from affecting downstream analyses. Trimmomatic will be applied to all Illumina paired-end reads. For Nanopore reads, Porechop will perform adapter trimming, followed by NanoFilt for quality and length filtering. After trimming, FastQC will be re-run on all processed reads to confirm that quality improvements have been achieved.
+
+Tool: Trimmomatic (Illumina paired-end reads)
+
+```
+module load trimmomatic
+trimmomatic PE -threads 2 \
+  sample_R1.fastq.gz sample_R2.fastq.gz \
+  sample_R1.trimmed.fastq.gz sample_R1.unpaired.fastq.gz \
+  sample_R2.trimmed.fastq.gz sample_R2.unpaired.fastq.gz \
+  ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 \
+  LEADING:3 TRAILING:3 SLIDINGWINDOW:4:20 MINLEN:36
+
+```
+
+Tool: Porechop + NanoFilt (Nanopore reads)
+
+```
+module load Porechop NanoFilt
+porechop -i nanopore_reads.fastq.gz -o nanopore_porechop.fastq.gz
+gunzip -c nanopore_porechop.fastq.gz | NanoFilt -q 8 -l 500 | \
+  gzip > nanopore_filtered.fastq.gz
+
+```
+
+### 5.3 Genome Assembly
+
+De novo genome assembly is the central computational step of the genomic analyses. The E. faecium E745 genome is known to comprise a single chromosome of approximately 2.77 Mbp and six plasmids, totalling approximately 3.2 Mbp of sequence. The primary assembly will use PacBio long reads with the Canu assembler, as performed in the original study. A secondary assembly using Nanopore reads will also be produced, enabling a direct comparison of assembly quality and completeness between the two long-read technologies.
+
+****Primary Assembly: Canu with PacBio reads****
+
+Canu is a whole-genome shotgun assembler specifically designed for long, noisy reads. It operates in three sequential stages: error correction of input reads, trimming of error-corrected reads, and assembly of trimmed reads into contigs. Canu is well suited to the PacBio SMRT data used in Zhang et al. (2017).
+
+```
+module load canu
+canu -p E745_pacbio \
+  -d analyses/03_genome_assembly/canu_pacbio \
+  genomeSize=2.8m \
+  maxThreads=2 corThreads=2 oeaThreads=2 cnsThreads=2 \
+  gridOptions="-A uppmax2026-1-61 -M pelle -t 12:00:00" \
+  -pacbio data/raw_data/pacbio_reads.fastq.gz
+
+```
+
+****Extended Assembly: Canu with Nanopore reads****
+
+```
+canu -p E745_nanopore \
+  -d analyses/03_genome_assembly/canu_nanopore \
+  genomeSize=2.8m \
+  maxThreads=2 corThreads=2 oeaThreads=2 cnsThreads=2 \
+  gridOptions="-A uppmax2026-1-61 -M pelle -t 12:00:00" \
+  -nanopore data/raw_data/nanopore_filtered.fastq.gz
+
+```
+
+### 5.4 Assembly Evaluation
+
+Multiple complementary tools will be used to assess the quality, completeness, and accuracy of the assembled genome. It is not sufficient to rely on a single metric; a combination of approaches provides a more complete picture of assembly quality. The assembled contigs will be evaluated against the published reference genome and assessed for gene space completeness using conserved single-copy orthologs.
+
+****Tool: QUAST****
+
+QUAST computes standard assembly quality metrics including total assembly length, number of contigs, N50 (the contig length at which 50% of the assembly is contained in contigs of that length or longer), L50, the number of misassemblies, and the fraction of the reference genome covered. All assemblies (PacBio and Nanopore) will be evaluated together for direct comparison.
+
+```
+module load quast
+quast.py \
+  analyses/03_genome_assembly/canu_pacbio/E745_pacbio.contigs.fasta \
+  analyses/03_genome_assembly/canu_nanopore/E745_nanopore.contigs.fasta \
+  -r reference_E745.fasta \
+  -o analyses/04_assembly_evaluation/quast/ -t 2
+
+```
+
+****Tool: BUSCO****
+
+BUSCO (Benchmarking Universal Single-Copy Orthologs) evaluates the completeness of a genome assembly by searching for a set of evolutionarily conserved single-copy genes that are expected to be present in all genomes of the target lineage. For E. faecium, the lactobacillales_odb10 lineage dataset is most appropriate given the organism's phylogenetic position within the Lactobacillales order.
+
+```
+module load BUSCO
+busco -i E745_pacbio.contigs.fasta \
+  -l lactobacillales_odb10 \
+  -o analyses/04_assembly_evaluation/busco/ \
+  -m genome -c 2
+```
+
+****Tool: MUMmerplot / nucmer (Synteny Analysis)****
+
+MUMmer's nucmer algorithm performs whole-genome pairwise alignment between the assembled contigs and the published reference genome. The resulting delta file is then used to generate a dotplot synteny diagram using mummerplot, which enables visual inspection of large-scale chromosomal rearrangements, inversions, duplications, and translocations between the assembly and the reference.
+
+```
+module load MUMmer
+nucmer --prefix E745_vs_ref reference.fasta E745_assembly.fasta
+mummerplot -R reference.fasta -Q E745_assembly.fasta \
+  --filter --fat --png -p E745_synteny E745_vs_ref.delta
+```
+
+### 5.5 Structural and Functional Annotation
+
+Genome annotation involves the systematic identification and characterisation of all functional elements encoded in the assembled genome sequence. Structural annotation identifies the location and boundaries of genes, repeat elements, tRNAs, and rRNAs. Functional annotation assigns biological functions to the predicted gene products through database searches, orthology assignments, and pathway mapping.
+
+****Tool: Prokka (Structural and Initial Functional Annotation)****
+
+Prokka performs rapid prokaryotic genome annotation using a pipeline that identifies protein-coding sequences (CDSs), transfer RNAs (tRNAs), ribosomal RNAs (rRNAs), and other non-coding RNA features. Predicted CDSs are initially annotated using curated databases of protein families. Prokka is the standard tool for bacterial genome annotation in the course and on UPPMAX.
+
+```
+module load prokka
+prokka --outdir analyses/05_annotation/prokka/ \
+  --prefix E745 \
+  --genus Enterococcus --species faecium \
+  --kingdom Bacteria --cpus 2 --compliant \
+  analyses/03_genome_assembly/canu_pacbio/E745_pacbio.contigs.fasta
+
+```
+
+****Tool: EggNOGmapper (Deep Functional Annotation)****
+
+EggNOGmapper provides deeper functional annotation by comparing predicted protein sequences against the EggNOG orthologous group database. This enables assignment of Clusters of Orthologous Groups (COG) categories, KEGG Orthology (KO) identifiers, Gene Ontology (GO) terms, and KEGG pathway membership to each annotated protein. EggNOGmapper will be run via the web server at https://eggnog-mapper.embl.de/ using the Prokka-predicted protein sequences as input.
+
+### 5.6 Plasmid Identification
+
+E. faecium E745 is known to harbour six plasmids, ranging in size from 9.3 to 223.7 kbp, including the clinically critical vanA-carrying plasmid pE745-2 (32.4 kbp). Identifying which assembly contigs correspond to plasmid sequences is an important step in characterising the full mobile genetic element complement of the strain. BLAST will be used to perform nucleotide similarity searches of all assembly contigs against the NCBI Genbank nucleotide database, focusing on known E. faecium plasmid sequences.
+
+```
+module load blast+
+blastn -query E745_assembly.fasta \
+  -db nt \
+  -out analyses/09_plasmid_identification/blast_results.txt \
+  -outfmt '6 qseqid sseqid pident length qlen slen evalue bitscore' \
+  -max_target_seqs 10 -num_threads 2
+
+```
+
+In addition to BLAST, the Canu assembly log will be inspected for circularity evidence. Canu annotates contigs with the suggestCircular=yes flag in the contig header when it detects that the read overlaps support a circular topology, which is expected for all plasmid contigs and the chromosome.
+
+### 3.7 Read Mapping
+
+Two distinct mapping workflows are required for this project. RNA-seq reads will be aligned to the assembled genome using STAR to enable quantification of transcript abundance for differential expression analysis. WGS Illumina reads will be aligned using BWA-MEM, primarily to support SNP calling and to assess coverage uniformity across the assembled genome.
+
+****RNA-seq Mapping: STAR****
+
+```
+module load star
+# Build genome index (one-time step)
+STAR --runMode genomeGenerate \
+  --genomeDir analyses/06_mapping/star_index/ \
+  --genomeFastaFiles E745_assembly.fasta \
+  --sjdbGTFfile analyses/05_annotation/prokka/E745.gff \
+  --genomeSAindexNbases 10 --runThreadN 2
+
+# Align RNA-seq reads (run for each of the 6 samples)
+STAR --runThreadN 2 \
+  --genomeDir analyses/06_mapping/star_index/ \
+  --readFilesIn BHI_rep1_R1.trimmed.fastq.gz BHI_rep1_R2.trimmed.fastq.gz \
+  --readFilesCommand zcat \
+  --outSAMtype BAM SortedByCoordinate \
+  --outFileNamePrefix analyses/06_mapping/star_rnaseq/BHI_rep1_
+
+```
 
