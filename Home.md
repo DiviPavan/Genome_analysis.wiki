@@ -457,3 +457,32 @@ canu -p E745_pacbio \
 Storage on UPPMAX is divided between the home directory and the project directory. The home directory is accessible only to the individual user and is limited to 32 GB. The project directory at /proj/uppmax2026-1-61/ is shared with all course participants. All analysis files will be stored in /proj/uppmax2026-1-61/nobackup/work/[username]/.
 
 ![screenshot](https://github.com/user-attachments/assets/f90a2666-429c-4208-8af3-7f3f12d16f25)
+
+### 7.3 GitHub Workflow
+
+All analysis scripts and results will be tracked with Git and hosted on GitHub. The following practices will be followed throughout the project to maintain a clean and informative commit history:
+
+•All shell scripts (.sh) and R scripts (.R) will be committed immediately after being written or modified, before running the analysis
+
+•Commit messages will be descriptive and action-oriented (e.g. 'Add STAR alignment batch script for RNA-seq samples' rather than 'update'
+
+•The GitHub wiki will be updated after each lab session with the exact commands run, key parameter choices, and preliminary interpretation of results
+
+•Small result files (QUAST HTML reports, DESeq2 tables, PCA plots) will be committed to the repository
+
+•Large files (FASTQ, BAM, assembly FASTA >50 MB) will not be committed; they will remain on UPPMAX
+
+```
+# Configure Git on UPPMAX (first time only)
+git config --global user.name "Your Name"
+git config --global user.email "your.email@student.uu.se"
+
+# Clone the repository to UPPMAX
+git clone https://github.com/yourusername/efaecium_E745_genome_analysis.git
+
+# Standard workflow after each analysis step
+git add code/03_assembly.sh
+git commit -m 'Add Canu PacBio assembly batch script'
+git push origin main
+
+```
