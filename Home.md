@@ -403,4 +403,57 @@ The E745 strain is expected to carry resistance to vancomycin (vanA on plasmid p
 
 All software listed below is available on UPPMAX/Pelle through the module system unless otherwise specified. Use 'module load [software]' to activate each tool and 'module spider [software]' to check available versions. For tools run locally (IGV, R/DESeq2) or via web servers (EggNOGmapper, ResFinder), installation or access should be confirmed before the relevant lab session.
 
-![screenshot](https://github.com/user-attachments/assets/bea8d75c-ed9f-4dc3-ac64-3f985ee01a23 />)
+![screenshot](https://github.com/user-attachments/assets/bea8d75c-ed9f-4dc3-ac64-3f985ee01a23)
+
+## 7 Computing Environment
+
+### 7.1 UPPMAX/Pelle Cluster
+
+All computationally intensive analyses will be executed on the UPPMAX Pelle cluster. The cluster architecture consists of a login node (accessed via SSH through the Gorilla gateway) connected to multiple worker nodes through the SLURM workload manager. The login node is for file management, script preparation, and brief interactive testing only. Computationally intensive analyses must be submitted as batch jobs or run on compute nodes allocated interactively with salloc.
+
+```
+# Connect to UPPMAX (with X11 forwarding)
+ssh -AX username@pelle.uppmax.uu.se
+
+# Allocate a compute node interactively (during lab sessions)
+salloc -A uppmax2026-1-61 -c 2 -t 04:00:00 \
+  --reservation=<reservation_code>
+
+# Submit a batch job
+sbatch my_analysis_script.sh
+
+# Monitor job status
+squeue -u username -M pelle
+sacct -j JOBID --format=JobID,JobName,AllocCPUS,State,MaxRSS,Elapsed
+
+# Check storage quota
+uquota
+
+```
+
+**SLURM Batch Script Template**
+
+```
+#!/bin/bash -l
+#SBATCH -A uppmax2026-1-61
+#SBATCH -M pelle
+#SBATCH -c 2
+#SBATCH -t 12:00:00
+#SBATCH -J canu_assembly
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=your.email@student.uu.se
+#SBATCH --output=logs/canu_%j.out
+#SBATCH --error=logs/canu_%j.err
+
+module load canu
+canu -p E745_pacbio \
+  -d analyses/03_genome_assembly/canu_pacbio \
+  ...
+
+```
+
+### 7.2 Storage Management
+
+Storage on UPPMAX is divided between the home directory and the project directory. The home directory is accessible only to the individual user and is limited to 32 GB. The project directory at /proj/uppmax2026-1-61/ is shared with all course participants. All analysis files will be stored in /proj/uppmax2026-1-61/nobackup/work/[username]/.
+
+![screenshot](https://github.com/user-attachments/assets/f90a2666-429c-4208-8af3-7f3f12d16f25)
