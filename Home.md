@@ -291,7 +291,7 @@ blastn -query E745_assembly.fasta \
 
 In addition to BLAST, the Canu assembly log will be inspected for circularity evidence. Canu annotates contigs with the suggestCircular=yes flag in the contig header when it detects that the read overlaps support a circular topology, which is expected for all plasmid contigs and the chromosome.
 
-### 3.7 Read Mapping
+### 5.7 Read Mapping
 
 Two distinct mapping workflows are required for this project. RNA-seq reads will be aligned to the assembled genome using STAR to enable quantification of transcript abundance for differential expression analysis. WGS Illumina reads will be aligned using BWA-MEM, primarily to support SNP calling and to assess coverage uniformity across the assembled genome.
 
@@ -316,3 +316,91 @@ STAR --runThreadN 2 \
 
 ```
 
+**WGS Mapping: BWA-MEM**
+
+```
+module load bwa samtools
+bwa index E745_assembly.fasta
+bwa mem -t 2 E745_assembly.fasta \
+  WGS_R1.trimmed.fastq.gz WGS_R2.trimmed.fastq.gz \
+  | samtools sort -o analyses/06_mapping/bwa_wgs/E745_wgs.sorted.bam
+samtools index analyses/06_mapping/bwa_wgs/E745_wgs.sorted.bam
+samtools flagstat analyses/06_mapping/bwa_wgs/E745_wgs.sorted.bam
+
+```
+
+### 5.8 Read Counting and Differential Expression Analysis
+
+HTSeq-count will quantify the number of RNA-seq reads overlapping each annotated genomic feature. The resulting count matrix will serve as input for DESeq2, which will perform normalisation and statistical testing to identify genes differentially expressed between the BHI and serum growth conditions. This analysis directly reproduces and extends the RNA-seq component of Zhang et al. (2017), in which 860 genes (27.8% of the E745 genome) were found to be differentially expressed between conditions.
+
+**Tool: HTSeq-count**
+
+```
+module load htseq
+# Clean GFF (remove nucleotide sequence if present)
+grep -v '^>' E745.gff | sed '/^##FASTA/q' | head -n -1 > E745_clean.gff
+htseq-count -f bam -r pos -s yes \
+  analyses/06_mapping/star_rnaseq/BHI_rep1_Aligned.sortedByCoord.out.bam \
+  analyses/05_annotation/prokka/E745_clean.gff \
+  > analyses/07_read_counting/BHI_rep1_counts.txt
+```
+**Tool: DESeq2 (Differential Expression Analysis in R)**
+
+```
+library(DESeq2)
+library(ggplot2)
+
+# Load count matrix and sample metadata
+counts <- read.table('count_matrix.txt', header=TRUE, row.names=1)
+coldata <- data.frame(
+  condition = factor(c('BHI','BHI','BHI','serum','serum','serum'))
+)
+
+# Build DESeq2 dataset and run analysis
+dds <- DESeqDataSetFromMatrix(countData=counts, colData=coldata,
+  design=~condition)
+dds <- DESeq(dds)
+res <- results(dds, contrast=c('condition','serum','BHI'))
+res_ordered <- res[order(res$padj),]
+
+# PCA plot
+rld <- rlog(dds)
+plotPCA(rld, intgroup='condition')
+
+# MA plot
+plotMA(res, ylim=c(-5,5))
+
+```
+
+### 5.9 SNP Calling
+
+BCFtools will be used to identify single-nucleotide polymorphisms (SNPs) and small insertions/deletions (indels) in the E. faecium E745 genome by comparing the Illumina WGS reads aligned to the assembled genome. This analysis will reveal the variant landscape of the strain, including any positions where the assembly differs from the reference sequence. All variants will be subjected to quality and depth filtering to reduce the false discovery rate.
+
+```
+module load samtools bcftools
+
+# Generate pileup and call variants
+samtools mpileup -uf E745_assembly.fasta \
+  analyses/06_mapping/bwa_wgs/E745_wgs.sorted.bam \
+  | bcftools call -mv -Oz \
+  -o analyses/10_snp_calling/E745_variants.vcf.gz
+
+bcftools index analyses/10_snp_calling/E745_variants.vcf.gz
+# Filter variants: minimum quality 20, minimum depth 10
+bcftools filter -i 'QUAL>=20 && DP>=10' \
+  analyses/10_snp_calling/E745_variants.vcf.gz \
+  -o analyses/10_snp_calling/E745_filtered.vcf.gz
+
+```
+
+### 5.10 Antibiotic Resistance Analysis
+
+Given the clinical importance of E. faecium E745 as a multidrug-resistant pathogen, a comprehensive evaluation of its antibiotic resistance potential will be performed using ResFinder. ResFinder uses a mapping-based approach to identify both acquired antimicrobial resistance genes (such as vanA) and chromosomal point mutations (such as those in gyrA and parC that confer fluoroquinolone resistance). The assembled genome sequence will be submitted to the ResFinder web server at https://cge.food.dtu.dk/services/ResFinder/ with Enterococcus faecium specified as the species.
+
+The E745 strain is expected to carry resistance to vancomycin (vanA on plasmid pE745-2), ampicillin (pbp5 mutations), macrolides (msrC), and trimethoprim (dfrG on plasmid pE745-6), as described in Zhang et al. (2017). ResFinder will be used to systematically confirm all of these resistance determinants and to identify any additional resistance genes not discussed in the original publication.
+
+## 6 Software and Tools
+
+All software listed below is available on UPPMAX/Pelle through the module system unless otherwise specified. Use 'module load [software]' to activate each tool and 'module spider [software]' to check available versions. For tools run locally (IGV, R/DESeq2) or via web servers (EggNOGmapper, ResFinder), installation or access should be confirmed before the relevant lab session.
+
+![screenshot](https://github.com/user-attachments/assets/bea8d75c-ed9f-4dc3-ac64-3f985ee01a23 />)
