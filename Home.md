@@ -110,11 +110,12 @@ efaecium_E745/
 │   ├── 03_assembly.sh
 │   ├── ... (one script per analysis step)
 │   └── deseq2_analysis.R
-└── data/
+|--data/
     ├── metadata/
     │   └── sample_metadata.tsv
     ├── raw_data/  (symlinks to SRA files)
     └── trimmed_data/
+
 
 ```
 ### 4.3 GitHub Repository
