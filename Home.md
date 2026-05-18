@@ -230,5 +230,16 @@ SPAdes in hybrid mode combines the structural advantages of long reads (spanning
 
 The evaluation for the assembly will be performed by BUSCO and QUAST.
 
-### 6. Timeline 
-* Date	Milestone April 15–16	Genome assembly (Canu + SPAdes hybrid) complete or running April 21	Assembly evaluation (QUAST + BUSCO + MUMmer) complete April 28	Prokka annotation complete; EggNOG-mapper submitted May 5	EggNOG results received; synteny comparison done May 8	FastQC on RNA reads (raw + trimmed) complete May 11	RNA-Seq mapping (BWA) complete; HTSeq submitted as batch job May 13	HTSeq counting complete May 19	DESeq2 differential expression analysis complete May 22	GitHub wiki fully written; all results documented with biological interpretation
+### 6. ## 9. Timeline
+
+| Date | Milestone |
+|---|---|
+| April 15–16 | Genome assembly (Canu + SPAdes hybrid) complete or running |
+| April 21 | Assembly evaluation (QUAST + BUSCO + MUMmer) complete |
+| April 28 | Prokka annotation complete; EggNOG-mapper submitted |
+| May 5 | EggNOG results received; synteny comparison done |
+| May 8 | FastQC on RNA reads (raw + trimmed) complete |
+| May 11 | RNA-Seq mapping (BWA) complete; HTSeq submitted as batch job |
+| May 13 | HTSeq counting complete |
+| May 19 | DESeq2 differential expression analysis complete |
+| May 22 | GitHub wiki fully written; all results documented with biological interpretation |
