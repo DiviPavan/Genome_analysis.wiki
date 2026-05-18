@@ -10,6 +10,7 @@
    - [Working Directory Structure](#working-directory-structure)
    - [Github Repository](#github-repository)
 5. [Methodology](#5-methodology)
+6. [Timeline](#6-timeline)
 *** 
 
 ## 1 **Introduction**
@@ -230,7 +231,7 @@ SPAdes in hybrid mode combines the structural advantages of long reads (spanning
 
 The evaluation for the assembly will be performed by BUSCO and QUAST.
 
-### 6. ## 9. Timeline
+### 6. Timeline
 
 | Date | Milestone |
 |---|---|
