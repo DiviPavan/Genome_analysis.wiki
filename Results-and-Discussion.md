@@ -257,9 +257,16 @@ The strong upregulation of glucose-associated genes such as glcU_1 and gdhIV in 
 
 # References
 
-- Zhang X et al. (2017). RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant *Enterococcus faecium* during growth in human serum. *BMC Genomics*, 18:893.
-- Gorrie CL et al. (2017). Within-host evolution of *Enterococcus faecium* during longitudinal carriage and transition to bloodstream infection in immunocompromised patients. *Genome Medicine*, 9(1):117.
-- Love MI et al. (2014). Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. *Genome Biology*, 15:550.
-- Seemann T (2014). Prokka: rapid prokaryotic genome annotation. *Bioinformatics*, 30(14):2068–2069.
-- Koren S et al. (2017). Canu: scalable and accurate long-read assembly via adaptive k-mer weighting and repeat separation. *Genome Research*, 27(5):722–736.
-- Anders S et al. (2015). HTSeqa Python framework to work with high-throughput sequencing data. *Bioinformatics*, 31(2):166–169.
+## References (MLA Format)
+
+Anders, Simon et al. “HTSeq--a Python framework to work with high-throughput sequencing data.” Bioinformatics (Oxford, England) vol. 31,2 (2015): 166-9. doi:10.1093/bioinformatics/btu638
+
+Moradigaravand, Danesh et al. “Within-host evolution of Enterococcus faecium during longitudinal carriage and transition to bloodstream infection in immunocompromised patients.” Genome medicine vol. 9,1 119. 27 Dec. 2017, doi:10.1186/s13073-017-0507-0
+
+Koren, Sergey et al. “Canu: scalable and accurate long-read assembly via adaptive k-mer weighting and repeat separation.” Genome research vol. 27,5 (2017): 722-736. doi:10.1101/gr.215087.116
+
+Love, Michael I et al. “Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2.” Genome biology vol. 15,12 (2014): 550. doi:10.1186/s13059-014-0550-8
+
+Seemann, Torsten. “Prokka: rapid prokaryotic genome annotation.” Bioinformatics (Oxford, England) vol. 30,14 (2014): 2068-9. doi:10.1093/bioinformatics/btu153
+
+Zhang, Xinglin et al. “RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum.” BMC genomics vol. 18,1 893. 21 Nov. 2017, doi:10.1186/s12864-017-4299-9
