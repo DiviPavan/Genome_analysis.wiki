@@ -1,8 +1,8 @@
 # Genomic Analysis of *Enterococcus faecium* E745 in Human Serum
 
-**Course:** Genome Analysis — Master's Project  
-**Paper:** Zhang et al. (2017) — Paper I  
-**Environment:** UPPMAX (Pelle cluster, Linux)  
+**Course:** Genome AnalysisMaster's Project
+**Paper:** Zhang et al. (2017)Paper I
+**Environment:** UPPMAX (Pelle cluster, Linux)
 **Project ID:** uppmax2026-1-61
 
 ---
@@ -21,6 +21,8 @@ The project integrates:
 Together, these provide a multi-layered understanding of bacterial transcriptional reprogramming in bloodstream conditions.
 
 ---
+
+## Workflow Overview
 
 ## Workflow Overview
 
@@ -48,36 +50,37 @@ DESeq2 Differential Expression
 Volcano Plot + Biological Interpretation
 ```
 
+
 ---
 
 ## Objectives
 
 The aim of this project was to perform a comprehensive genomic and transcriptomic analysis of the vancomycin-resistant hospital pathogen Enterococcus faecium E745, replicating and extending the work of Zhang et al. (2017). The specific objectives were:
 
-1.Genome Assembly — Assemble the complete genome of E. faecium E745 from PacBio long reads using Canu, and perform an additional assembly using Nanopore and Illumina reads with SPAdes.
+1.Genome AssemblyAssemble the complete genome of E. faecium E745 from PacBio long reads using Canu, and perform an additional assembly using Nanopore and Illumina reads with SPAdes.
 
-2.Assembly Evaluation — Assess the quality and completeness of the assembled genome using QUAST (assembly statistics) and BUSCO (gene content completeness).
+2.Assembly EvaluationAssess the quality and completeness of the assembled genome using QUAST (assembly statistics) and BUSCO (gene content completeness).
 
-3.Genome Annotation — Perform structural annotation of the assembled genome using Prokka to identify coding sequences, tRNAs, and other genomic features, and functional annotation using EggNOG-mapper to assign COG categories, GO terms, and KEGG pathway information to predicted proteins.
+3.Genome AnnotationPerform structural annotation of the assembled genome using Prokka to identify coding sequences, tRNAs, and other genomic features, and functional annotation using EggNOG-mapper to assign COG categories, GO terms, and KEGG pathway information to predicted proteins.
 
-4.Synteny Analysis — Compare the assembled genome against a closely related reference genome (GCF_009734005.1) using MUMmerplot to visualise chromosomal synteny and identify structural differences.
+4.Synteny AnalysisCompare the assembled genome against a closely related reference genome (GCF_009734005.1) using MUMmerplot to visualise chromosomal synteny and identify structural differences.
 
-5.Transcriptomic Profiling — Analyse RNA-seq data from E. faecium E745 grown under two conditions — human serum and BHI medium — to identify genes differentially expressed during simulated bloodstream infection, using a BWA-MEM → HTSeq → DESeq2 pipeline.
+5.Transcriptomic ProfilingAnalyse RNA-seq data from E. faecium E745 grown under two conditionshuman serum and BHI mediumto identify genes differentially expressed during simulated bloodstream infection, using a BWA-MEM → HTSeq → DESeq2 pipeline.
 
-6.Biological Interpretation — Identify the key metabolic pathways and gene functions driving adaptation to the bloodstream environment, and compare findings with the original Zhang et al. (2017) study.
+6.Biological InterpretationIdentify the key metabolic pathways and gene functions driving adaptation to the bloodstream environment, and compare findings with the original Zhang et al. (2017) study.
 
 ### Basic Analyses
 - Genome assembly using PacBio reads (Canu)
 - Assembly evaluation (QUAST)
 - Structural and functional annotation (Prokka, EggNOG-mapper)
-- RNA-seq quality control (FastQC — raw and trimmed reads)
+- RNA-seq quality control (FastQCraw and trimmed reads)
 - RNA-seq alignment to assembled genome (BWA-MEM)
 - Read counting (HTSeq)
 - Differential expression analysis (DESeq2)
 
 ### Extra Analyses
 - Genome assembly with Illumina and Nanopore reads (SPAdes)
-- Assembly evaluation (extra methods — BUSCO, MUMmerplot)
+- Assembly evaluation (extra methodsBUSCO, MUMmerplot)
 
 ---
 
@@ -177,19 +180,19 @@ Growth in human serum triggered a major transcriptional reprogramming in *E. fae
 
 ### Key Upregulated Genes in Serum
 
-**Pyrimidine biosynthesis** — Multiple pyr genes were significantly upregulated: pyrDB (log2FC = +1.35), pyrK_1 (log2FC = +1.38), pyrK_2 (log2FC = +1.76), pyrC (log2FC = +1.66), pyrB (log2FC = +1.53), pyrR (log2FC = +1.70). This indicates *E. faecium* activates de novo pyrimidine biosynthesis in serum, where free pyrimidines are scarce.
+**Pyrimidine biosynthesis**Multiple pyr genes were significantly upregulated: pyrDB (log2FC = +1.35), pyrK_1 (log2FC = +1.38), pyrK_2 (log2FC = +1.76), pyrC (log2FC = +1.66), pyrB (log2FC = +1.53), pyrR (log2FC = +1.70). This indicates *E. faecium* activates de novo pyrimidine biosynthesis in serum, where free pyrimidines are scarce.
 
-**Glucose and sugar uptake** — glcU_1 (glucose uptake protein GlcU, log2FC = +3.14) and gdhIV (glucose 1-dehydrogenase 4, log2FC = +2.61) were strongly upregulated, consistent with the paper's finding that glucose is the primary available carbohydrate in serum and the bacterium upregulates dedicated glucose import systems.
+**Glucose and sugar uptake**glcU_1 (glucose uptake protein GlcU, log2FC = +3.14) and gdhIV (glucose 1-dehydrogenase 4, log2FC = +2.61) were strongly upregulated, consistent with the paper's finding that glucose is the primary available carbohydrate in serum and the bacterium upregulates dedicated glucose import systems.
 
-**Purine salvage and transport** — pbuO (guanine/hypoxanthine permease, log2FC = +4.31) was strongly upregulated, suggesting *E. faecium* attempts to scavenge any available purines from serum before committing to full de novo synthesis.
+**Purine salvage and transport**pbuO (guanine/hypoxanthine permease, log2FC = +4.31) was strongly upregulated, suggesting *E. faecium* attempts to scavenge any available purines from serum before committing to full de novo synthesis.
 
 ### Key Downregulated Genes in Serum
 
-**PTS fructose transport** — fruA_1 (PTS system fructose-specific EIIABC, log2FC = -5.49) was among the most strongly downregulated genes. Fructose is not freely available in human serum, so the bacterium shuts down this uptake system.
+**PTS fructose transport**fruA_1 (PTS system fructose-specific EIIABC, log2FC = -5.49) was among the most strongly downregulated genes. Fructose is not freely available in human serum, so the bacterium shuts down this uptake system.
 
-**Nucleoside permease** — nupC (nucleoside permease, log2FC = -3.08) was significantly downregulated, reflecting a regulatory shift when environmental nucleoside levels are very low.
+**Nucleoside permease**nupC (nucleoside permease, log2FC = -3.08) was significantly downregulated, reflecting a regulatory shift when environmental nucleoside levels are very low.
 
-**Ribosomal genes** — Multiple ribosomal protein genes were downregulated, consistent with slower growth rate in serum compared to nutrient-rich BHI medium.
+**Ribosomal genes**Multiple ribosomal protein genes were downregulated, consistent with slower growth rate in serum compared to nutrient-rich BHI medium.
 
 ### Comparison with Zhang et al. (2017)
 
@@ -209,7 +212,7 @@ The RNA-seq results are generally in agreement with the findings reported in the
 | 3 | Annotation with Prokka | 24/04/2026 |
 | 4 | Functional annotation with EggNOG-mapper | 28/04/2026 |
 
-**Input:** PacBio raw sequencing reads  
+**Input:** PacBio raw sequencing reads
 **Output:** Assembled and annotated genome (`efaecium_pilon.fasta`)
 
 ### RNA-seq Analysis
@@ -221,7 +224,7 @@ The RNA-seq results are generally in agreement with the findings reported in the
 | 3 | Alignment with BWA | 11/05/2026 |
 | 4 | Differential expression with HTSeq + DESeq2 | 14/05/2026 |
 
-**Input:** Raw RNA sequencing reads (6 samples)  
+**Input:** Raw RNA sequencing reads (6 samples)
 **Output:** 2,389 significantly differentially expressed genes
 
 ### Extra Analyses
@@ -230,12 +233,6 @@ The RNA-seq results are generally in agreement with the findings reported in the
 |---|---|---|
 | 1 | DNA assembly from Illumina and Nanopore reads with SPAdes | 17/05/2026 |
 | 2 | Assembly evaluation with BUSCO and MUMmerplot | 18/05/2026 |
-
----
-
-## Navigation
-
-- [Project Plan](Project-Plan)
 
 ---
 
