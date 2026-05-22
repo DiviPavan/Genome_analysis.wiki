@@ -39,19 +39,19 @@ This warning occurs because trimming produces reads of variable lengths rather t
 ---
 
 # ## Reads Preprocessing
-# 
-# ### Q3. How many reads have been discarded after trimming?
-# 
-# | Sample | Condition | Raw Reads | Trimmed Reads | Discarded | % Discarded |
-# |---|---|---|---|---|---|
-# | ERR1797972 | BHI rep 1 | 27,078,884 | 13,896,690 | 13,182,194 | 49% |
-# | ERR1797973 | BHI rep 2 | 23,953,340 | 13,831,750 | 10,121,590 | 42% |
-# | ERR1797974 | BHI rep 3 | 23,240,177 | 12,544,127 | 10,696,050 | 46% |
-# | ERR1797969 | Serum rep 1 | 25,937,368 | 13,206,103 | 12,731,265 | 49% |
-# | ERR1797970 | Serum rep 2 | 26,634,380 | 14,843,614 | 11,790,766 | 44% |
-# | ERR1797971 | Serum rep 3 | 27,609,615 | 14,186,338 | 13,423,277 | 49% |
-# 
-# On average, approximately 46% of raw reads were discarded across all samples. These discarded reads likely included low-quality reads, adapter-contaminated reads, reads that became shorter than the minimum length threshold after trimming, and reads whose mate pairs were removed during preprocessing.
+
+### Q3. How many reads have been discarded after trimming?
+ 
+ | Sample | Condition | Raw Reads | Trimmed Reads | Discarded | % Discarded |
+ |---|---|---|---|---|---|
+ | ERR1797972 | BHI rep 1 | 27,078,884 | 13,896,690 | 13,182,194 | 49% |
+ | ERR1797973 | BHI rep 2 | 23,953,340 | 13,831,750 | 10,121,590 | 42% |
+ | ERR1797974 | BHI rep 3 | 23,240,177 | 12,544,127 | 10,696,050 | 46% |
+ | ERR1797969 | Serum rep 1 | 25,937,368 | 13,206,103 | 12,731,265 | 49% |
+ | ERR1797970 | Serum rep 2 | 26,634,380 | 14,843,614 | 11,790,766 | 44% |
+ | ERR1797971 | Serum rep 3 | 27,609,615 | 14,186,338 | 13,423,277 | 49% |
+ 
+On average, approximately 46% of raw reads were discarded across all samples. These discarded reads likely included low-quality reads, adapter-contaminated reads, reads that became shorter than the minimum length threshold after trimming, and reads whose mate pairs were removed during preprocessing.
 
 ---
 
