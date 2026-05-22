@@ -193,7 +193,8 @@ Growth in human serum triggered a major transcriptional reprogramming in *E. fae
 
 ### Comparison with Zhang et al. (2017)
 
-Our RNA-seq results are broadly consistent with the paper's findings. The paper identified pyrimidine biosynthesis genes (pyrK, pyrDB) and glucose uptake systems as critical for serum survival. Our analysis independently identifies the same gene families as significantly differentially expressed in serum, validating our pipeline. The higher overall percentage of differentially expressed genes (79% vs 28% in the paper) reflects the use of a less stringent threshold (padj < 0.1 vs q < 0.001 with fold change > 2).
+The RNA-seq results are generally in agreement with the findings reported in the paper. In particular, the study highlighted pyrimidine biosynthesis genes such as *pyrK* and *pyrDB*, along with glucose uptake systems, as important for survival in serum conditions. In our analysis, these same gene groups were also found to be significantly differentially expressed, which supports the reliability of our pipeline. The larger proportion of differentially expressed genes observed in our results (79% compared to 28% reported in the paper) is likely due to the different statistical cutoffs used, since we applied a less stringent threshold (padj < 0.1) whereas the paper used q < 0.001 together with a fold change greater than 2.
+
 
 ---
 
