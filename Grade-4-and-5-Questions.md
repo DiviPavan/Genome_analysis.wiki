@@ -15,6 +15,7 @@ The overall quality of the RNA-seq data was generally high across all six sample
 Per base sequence quality scores remained high across most read positions, although quality decreased slightly toward the 3′ end of the reads, which is typical for Illumina sequencing data. Per sequence quality scores passed in all samples, and adapter content showed low levels of contamination. GC content distributions differed slightly between BHI and serum samples, which is expected in RNA-seq datasets due to differences in transcript abundance and gene expression patterns.
 
 The FastQC reports also showed elevated sequence duplication levels and overrepresented sequences, particularly in the serum samples. Since the overrepresented sequences returned "No Hit" in FastQC, they are likely derived from highly abundant biological transcripts rather than adapter contamination. This is consistent with the strong differential expression observed under serum growth conditions.
+
 ---
 
 ### Q2. What can generate the "fails" in FastQC and can they cause problems?
@@ -36,9 +37,10 @@ This warning reflects minor variation in sequencing quality across different reg
 
 **Sequence Length DistributionWARNING (trimmed samples only)**
 This warning occurs because trimming produces reads of variable lengths rather than uniform 100 bp reads. The trimmed reads ranged from approximately 36–100 bp after quality and adapter trimming. Variable read lengths are expected after preprocessing and are compatible with BWA-MEM alignment.
+
 ---
 
-# ## Reads Preprocessing
+## Reads Preprocessing
 
 ### Q3. How many reads have been discarded after trimming?
  
@@ -317,6 +319,7 @@ Predicted genes with strong similarity to well-characterised proteins are genera
 
 ### rRNA genes
 rRNA genes were not prominently represented in the reported annotation summary. Ribosomal RNA operons can sometimes be difficult to assemble completely because they contain highly repetitive sequences, which may lead to fragmentation or collapse during assembly.
+
 ---
 
 ### Q16. How can you evaluate the quality of the functional annotation?
@@ -433,6 +436,7 @@ Total read counts were reasonably consistent between samples, indicating compara
 Many highly significant differentially expressed genes showed relatively small log fold change standard errors (lfcSE), indicating stable fold-change estimates across replicates.
 
 Some variability between replicates is expected because biological replicates capture natural biological variation between independent cultures and sample preparations. Moderate variation is therefore normal and necessary for accurate dispersion estimation during DESeq2 analysis.
+
 ---
 
 ## Read Counting
@@ -453,6 +457,7 @@ Yes. Approximately 3,011 genes out of 3,118 predicted CDSs showed detectable rea
 DESeq2 applies independent filtering to reduce noise from genes with extremely low counts. In our analysis, no genes were removed during low-count filtering, suggesting that the sequencing depth was sufficient for downstream statistical analysis.
 
 ---
+
 # Expression Analyses
 
 ### Q23. If your results differ from the published article, why?
@@ -489,6 +494,7 @@ In a well-separated RNA-seq dataset, the first principal component (PC1) would t
 Biological replicates within the same condition would be expected to cluster closely together, with smaller differences reflecting normal biological variability between replicate cultures and sample preparations.
 
 The overall consistency of the DESeq2 results and the absence of strong sample outliers suggest that the replicates behaved consistently across conditions.
+
 ---
 
 ### Q25. How did you sort your differential expression results? Why?
@@ -507,6 +513,7 @@ Sorting only by adjusted p-value can prioritize highly expressed genes with rela
 The original study also focused on strongly upregulated metabolic pathways and nutrient acquisition systems associated with serum adaptation.
 
 Results can also be sorted by adjusted p-value to identify the most statistically robust differential expression signals, providing a complementary perspective.
+
 ---
 
 ### Q26. Do you need a normalisation step? What would you normalise against? Does DESeq2 do it?
@@ -542,6 +549,7 @@ counts(dds, normalized=TRUE)
 ```
 
 DESeq2 also estimates gene-wise dispersion values, which model the relationship between expression level and variance across replicates.
+
 ---
 
 ### Q27. What would you do to increase the statistical power of your expression analysis?
