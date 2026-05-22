@@ -125,6 +125,14 @@ Zero reads were flagged as poor quality across all samples before or after trimm
 
 A notable biological observation was the higher level of overrepresented sequences in serum samples (5.3–6.1%) compared to BHI samples (0.6–0.8%). All overrepresented sequences returned "No Hit"they are not adapter contamination but real biological transcripts consistently present across all three serum replicates. This elevated overrepresentation is itself a biological signal, consistent with the extreme upregulation of specific gene clusters in serum identified in the differential expression analysis below.
 
+## FastQC Report Legend
+
+- ✅ **PASS** — The quality metric is within the expected range and does not indicate a significant problem.
+
+- ⚠️ **WARNING** — The metric deviates slightly from the expected range. This may reflect biological characteristics of the dataset or minor technical biases, but it does not necessarily indicate poor-quality data.
+
+- ❌ **FAIL** — The metric strongly deviates from FastQC expectations. In RNA-seq datasets, some FAIL results (such as high duplication levels or overrepresented sequences) can still be biologically normal and do not always indicate technical problems.
+
 ---
 
 ## 5. Differential Expression Results
