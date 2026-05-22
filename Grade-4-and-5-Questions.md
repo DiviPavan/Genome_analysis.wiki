@@ -453,10 +453,7 @@ Yes. Approximately 3,011 genes out of 3,118 predicted CDSs showed detectable rea
 DESeq2 applies independent filtering to reduce noise from genes with extremely low counts. In our analysis, no genes were removed during low-count filtering, suggesting that the sequencing depth was sufficient for downstream statistical analysis.
 
 ---
-
-## Expression Analyses
-
-## Expression Analyses
+# Expression Analyses
 
 ### Q23. If your results differ from the published article, why?
 
